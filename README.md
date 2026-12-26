@@ -23,6 +23,10 @@
 ## 📸 界面预览
 
 <p align="center">
+  <img src="docs/screenshots/mirror-tab.png" width="45%" alt="标签内投屏" />
+  <img src="docs/screenshots/mirror-floating-window.png" width="45%" alt="拖出独立投屏窗口" />
+</p>
+<p align="center">
   <img src="docs/screenshots/home-devices.png" width="45%" alt="设备列表" />
   <img src="docs/screenshots/home-empty.png" width="45%" alt="无设备状态" />
 </p>
