@@ -1,41 +1,74 @@
-# DeviceDesk · 设备投屏助手（Tauri 2 版）
+<h1 align="center">DeviceDesk · 设备投屏助手 <sub>Tauri 2 版</sub></h1>
 
-Android 设备投屏与工具箱桌面应用（Windows 10/11 x64）的 Tauri 2 重写版：目标是与 Electron 版 1.3.2 功能对齐，同时保留 **单 exe 约 12MB、启动 0.1–0.4s** 的轻量形态。
+<p align="center">
+  <b>Android 设备投屏与工具箱桌面应用的 Tauri 2 重写版</b><br/>
+  与 Electron 版功能对齐 · 单 exe 约 12MB · 启动 0.1–0.4s
+</p>
 
-前端复用 React 19 + TypeScript + Vite 界面与 `@yume-chan/scrcpy-decoder-webcodecs` 解码器；后端用 Rust 自研 scrcpy 4.1 协议客户端与 ADB 工具层，视频流经本地 WebSocket 送入 WebView 的 WebCodecs 解码渲染。
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-0.2.0-blue?style=flat-square">
+  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-DEA584?style=flat-square&logo=rust&logoColor=white">
+  <img alt="WebView2" src="https://img.shields.io/badge/WebView2-Chromium-0078D6?style=flat-square&logo=microsoftedge&logoColor=white">
+  <img alt="scrcpy" src="https://img.shields.io/badge/scrcpy--server-4.1-00A98F?style=flat-square">
+  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows&logoColor=white">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square">
+</p>
 
-> 仓库分支说明：`tauri` = 本分支（Tauri 版，独立历史）；`main` = Electron 版（功能完整参考实现）。
+> 前端复用 React 19 + TypeScript 界面与 `@yume-chan/scrcpy-decoder-webcodecs` 解码器；后端用 **Rust 自研 scrcpy 4.1 协议客户端**与 ADB 工具层，视频流经本地 WebSocket 送入 WebView 的 WebCodecs 硬解渲染。
+>
+> **分支说明**：`tauri` = 本分支（Tauri 版，独立历史）｜`main` = Electron 版（功能完整参考实现）
 
-## 截图
+---
 
-设备列表 / 投屏 + 右键菜单 / 键盘输入与剪贴板同步
+## 📸 界面预览
 
-| ![设备列表](docs/screenshots/home.png) | ![右键菜单](docs/screenshots/mirror-context-menu.png) | ![输入](docs/screenshots/input-and-clipboard.png) |
-|---|---|---|
+<p align="center">
+  <img src="docs/screenshots/home.png" width="46%" alt="设备列表" />
+  <img src="docs/screenshots/mirror-context-menu.png" width="46%" alt="投屏与右键菜单" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/input-and-clipboard.png" width="46%" alt="键盘输入与剪贴板同步" />
+</p>
 
-（以上为 0.2.0 开发中实测截图。）
+> 以上为 0.2.0 开发中实测截图。
 
-## 当前状态（0.2.0，开发中）
+---
 
-0.1.0 MVP 已完成并验证：设备列表、投屏窗口、触控、键盘退格、底栏导航键、旋转与退出清理。
-0.2.0 正在按 Electron 1.3.2 逐项对齐（源码结构已就位，处于开发/验证中，以实际构建与实测为准）：
+## 🚦 当前状态（0.2.0，开发中）
 
-- **单 exe 自包含**：`src-tauri/src/adb.rs` 用 `include_bytes!` 内嵌 `adb.exe`、`AdbWinApi.dll`、`AdbWinUsbApi.dll`、`scrcpy-server-v4.1`、`dd_icons.dex`，首次运行释放到 `%LOCALAPPDATA%\DeviceDeskTauri\runtime-<version>\`
-- **多窗口**：主窗口（设备列表 + 标签页）/ 独立投屏窗口 / 工具窗口；同一设备多窗口共享会话、GOP 缓存补发
-- **输入与剪贴板**：触控、滚轮、键盘输入（剪贴板粘贴、中文输入法、退格/回车/方向键/Ctrl 快捷键）、手机↔电脑剪贴板同步
-- **底部导航键**：返回/主页/多任务/电源，可收起、右键唤出、持久化；整套右键菜单
-- **旋转、截屏（自动复制剪贴板）、录屏、设置页**
-- **工具箱**：设备信息、应用管理（dex 取应用名/图标、本地缓存、失败仅显示包名、清数据/卸载二次确认）、实时日志、文件浏览（上传 `adb exec-in` 流式+进度）、ADB 终端、性能监控、安装 APK、无线 ADB 连接与二维码配对
+- **0.1.0 MVP 已验证**：设备列表、独立投屏窗口、触控、键盘退格、底栏导航键、旋转、退出清理
+- **0.2.0 对齐 Electron 1.3.2（进行中）**：多标签/拖出窗口与会话共享、输入与剪贴板、底部导航键与右键菜单、旋转加速、截屏/录屏、设置页、各工具窗口、单实例锁、自定义错误页等，以分支最新提交与实测为准
 
-## 目录结构
+## ✨ 特性一览
+
+### 🧱 轻量单 exe 架构
+- `src-tauri/src/adb.rs` 通过 `include_bytes!` 内嵌 `adb.exe`、`AdbWinApi.dll`、`AdbWinUsbApi.dll`、`scrcpy-server-v4.1`、`dd_icons.dex`
+- 首次运行释放到 `%LOCALAPPDATA%\DeviceDeskTauri\runtime-<version>\`，之后直接使用缓存
+- 发布包是约 12MB 的单个 exe（对比 Electron 版 117MB）
+
+### 🖥️ 投屏与窗口
+- 主窗口（设备列表 + 标签页）/ 独立投屏窗口 / 工具窗口；同一设备多窗口共享会话、GOP 缓存补发
+- 自定义无边框标题栏、画面铺满自适应、FPS 左上角、手机形启动占位框、**自定义错误页（不显示 WebView2 原始错误页）**
+
+### 🎮 输入与交互
+- 触控（点击/长按/拖动）、滚轮滑动、键盘输入（剪贴板粘贴 / 中文输入法 / 退格 / 回车 / 方向键 / Ctrl+A·C·X·V）、手机↔电脑剪贴板同步
+- 底部导航键（返回/主页/多任务/电源，可收起、右键唤出、持久化）、完整右键菜单、旋转加速与恢复
+
+### 🧰 工具箱
+- 设备信息、应用管理（dex 取应用名/图标、本地缓存、失败仅显示包名、清数据/卸载二次确认）、实时日志（V/I/D/W/E/F 筛选记忆）、设备文件（上传 `adb exec-in` 流式 + 进度）、ADB 终端、性能监控、安装 APK、上传文件、无线 ADB 连接与二维码配对、设置页
+
+---
+
+## 📁 目录结构
 
 ```
-src/                前端（React + TS）
+src/                前端（React 19 + TypeScript + Vite）
   App.tsx / main.tsx
   components/       HomeView、MirrorView、MirrorWindow、TabStrip、TitleBar、StatusBar、
                     ContextMenu、AddDeviceDialog、SettingsDialog、ToolWindow、tools/*
   mirror.ts         投屏渲染、输入映射、WebCodecs 解码
-  api.ts / toast.ts / util.ts / styles.css ...
+  api.ts / toast.ts / util.ts / styles.css …
   shared/types.ts   与后端共享的类型
 src-tauri/          后端（Rust / Tauri 2）
   src/main.rs       入口
@@ -50,20 +83,23 @@ src-tauri/          后端（Rust / Tauri 2）
   src/ipc.rs        通用 IPC 命令
   resources/        adb.exe、AdbWinApi/UsbApi.dll、scrcpy-server-v4.1、dd_icons.dex（构建时内嵌）
   icons/            应用图标
+docs/screenshots/    README 截图
 ```
 
-不入库：`node_modules/`、`dist/`、`src-tauri/target/`、`src-tauri/gen/`、`shots/`、`*.log`。
+> 不入库：`node_modules/`、`dist/`、`src-tauri/target/`、`src-tauri/gen/`、`shots/`、`*.log`
 
-## 环境要求
+## 🧰 环境要求
 
 - Windows 10/11 x64，系统自带 **WebView2 Runtime**（Win11 自带，Win10 多数已有）
 - Node.js 22+ 与 npm
 - Rust stable（`x86_64-pc-windows-msvc`）+ MSVC Build Tools + Windows SDK
-- 国内网络可在 `~/.cargo/config.toml` 配置 rsproxy 镜像；Rust 安装可用 `RUSTUP_DIST_SERVER=https://rsproxy.cn`
+- 国内网络可在 `~/.cargo/config.toml` 配置 rsproxy 镜像；安装 Rust 可用 `RUSTUP_DIST_SERVER=https://rsproxy.cn`
 
-## 开发与构建
+## 🚀 开发与构建
 
 ```powershell
+git clone -b tauri git@gitee.com:id0911/device-desk.git
+cd device-desk
 npm install
 
 npm run dev                           # 仅前端（vite，:1420）
@@ -72,16 +108,39 @@ npx tsc --noEmit                      # 类型检查
 npm run build                         # vite 构建前端
 
 npm run tauri build -- --no-bundle    # release exe：src-tauri/target/release/device-desk-tauri.exe
+npm run tauri build                   # NSIS 安装包（currentUser）
 ```
 
-- 发布产物为单个自包含 exe（内嵌 adb/scrcpy/dex），首次运行释放约 9MB 运行时到 `%LOCALAPPDATA%\DeviceDeskTauri\runtime-<version>\`，之后直接使用缓存。
-- 如需 NSIS 安装包：`npm run tauri build`（`tauri.conf.json` 已配置 `nsis` / `installMode: currentUser`）。
+> release 构建加载内嵌前端资源，不依赖 `localhost:1420`；dev 模式才使用 vite 开发服务器。
 
-## 已知事项
+## ⚠️ 已知事项
 
 - 依赖系统 WebView2 Runtime（无运行时的极老系统需先安装）
-- 与 Electron 版的功能对齐进度以分支最新提交与实测为准；设备端验证使用的 scrcpy-server 与 Electron 版一致（4.1）
+- 与 Electron 版的功能对齐进度以分支最新提交与实测为准；设备端使用与 Electron 版一致的 `scrcpy-server 4.1`
+- 应用名/图标 dex 与 Electron 版同源（`dd_icons.dex`，由 Electron 仓库 `tools/iconhelper` 编译同步）
 
-## 许可
+---
 
-MIT。
+## 🤝 开源致谢
+
+本项目的实现离不开以下优秀开源项目，在此致谢（各项目版权归其作者所有）：
+
+| 项目 | 用途 | 许可 |
+|---|---|---|
+| [Tauri](https://github.com/tauri-apps/tauri) | 桌面应用框架（Rust 后端 + WebView2 前端） | MIT / Apache-2.0 |
+| [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | 投屏核心：`scrcpy-server` 4.1（视频推流、控制通道） | Apache-2.0 |
+| [Tango ADB](https://github.com/yume-chan/ya-webadb)（`@yume-chan/scrcpy`、`@yume-chan/scrcpy-decoder-webcodecs`） | scrcpy 协议类型/选项与 WebCodecs H.264 解码渲染 | MIT |
+| [React](https://github.com/facebook/react) | 界面框架 | MIT |
+| [Vite](https://github.com/vitejs/vite) | 前端构建 | MIT |
+| [TypeScript](https://github.com/microsoft/TypeScript) | 类型系统 | Apache-2.0 |
+| [Android Platform-Tools (adb)](https://developer.android.com/tools/releases/platform-tools) | 内置 ADB 客户端 | Apache-2.0 |
+| [node-qrcode](https://github.com/soldair/node-qrcode) | 无线调试配对二维码 | MIT |
+| [Microsoft Edge WebView2](https://learn.microsoft.com/microsoft-edge/webview2/) | 系统 WebView 运行时 | Microsoft 许可 |
+| Rust 生态（`tokio`、`tokio-tungstenite`、`serde`、`futures-util`、`arboard`、`flate2`、`rfd`、`chrono`、`base64`、`urlencoding`、`tauri-plugin-single-instance` 等） | 异步运行时、WebSocket、剪贴板、文件对话框、解压、单实例等 | MIT / Apache-2.0（各 crate 以其声明为准） |
+| [Android SDK Build-Tools](https://developer.android.com/tools/releases/build-tools) | 编译 `dd_icons.dex`（d8，见 Electron 仓库 `tools/iconhelper`） | Android SDK License |
+
+应用名/图标 dex 方案思路参考了社区开源实践：[BlassGO/App_Manager](https://github.com/BlassGO)、airadb、Deskport（均为各自作者作品）。
+
+## 📄 许可
+
+本项目基于 MIT 许可开源。第三方组件的许可与版权见其各自仓库。
