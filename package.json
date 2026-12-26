@@ -1,0 +1,88 @@
+{
+  "name": "device-desk",
+  "productName": "DeviceDesk",
+  "version": "1.3.2",
+  "description": "设备投屏助手 - Android 设备投屏与工具箱（Electron + scrcpy）",
+  "author": "DeviceDesk",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main/index.cjs",
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "node scripts/build-main.mjs && vite build",
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "pack:dir": "electron-builder --win dir",
+    "pack:portable": "node scripts/pack-portable.mjs",
+    "pack:nsis": "electron-builder --win nsis",
+    "dist": "npm run build && npm run pack:dir && npm run pack:portable && npm run pack:nsis"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@yume-chan/adb": "3.0.0-beta.5",
+    "@yume-chan/adb-scrcpy": "3.0.0-beta.5",
+    "@yume-chan/adb-server-node-tcp": "3.0.0-beta.5",
+    "@yume-chan/scrcpy": "3.0.0-beta.5",
+    "@yume-chan/scrcpy-decoder-webcodecs": "3.0.0-beta.5",
+    "@yume-chan/stream-extra": "3.0.0-beta.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "build": {
+    "appId": "com.devicedesk.app",
+    "productName": "DeviceDesk",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "DeviceDesk-${version}-setup.exe"
+    },
+    "nsis": {
+      "artifactName": "DeviceDesk-${version}-setup.exe",
+      "shortcutName": "设备投屏助手",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
