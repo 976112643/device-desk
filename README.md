@@ -23,20 +23,24 @@
 ## 📸 界面预览
 
 <p align="center">
-  <img src="docs/screenshots/mirror-tab.png" width="45%" alt="标签内投屏" />
-  <img src="docs/screenshots/mirror-floating-window.png" width="45%" alt="拖出独立投屏窗口" />
+  <a href="docs/screenshots/mirror-tab.png"><img src="docs/screenshots/mirror-tab.png" height="330" alt="标签内投屏" /></a>
+  &nbsp;&nbsp;
+  <a href="docs/screenshots/mirror-floating-window.png"><img src="docs/screenshots/mirror-floating-window.png" height="330" alt="拖出独立投屏窗口" /></a>
 </p>
 <p align="center">
-  <img src="docs/screenshots/home-devices.png" width="45%" alt="设备列表" />
-  <img src="docs/screenshots/home-empty.png" width="45%" alt="无设备状态" />
+  <a href="docs/screenshots/home-devices.png"><img src="docs/screenshots/home-devices.png" height="260" alt="设备列表" /></a>
+  &nbsp;&nbsp;
+  <a href="docs/screenshots/home-empty.png"><img src="docs/screenshots/home-empty.png" height="260" alt="无设备状态" /></a>
 </p>
 <p align="center">
-  <img src="docs/screenshots/mirror-connecting.png" width="45%" alt="投屏启动占位" />
-  <img src="docs/screenshots/file-upload-progress.png" width="45%" alt="文件上传进度" />
+  <a href="docs/screenshots/apps-list.png"><img src="docs/screenshots/apps-list.png" height="260" alt="应用管理" /></a>
+  &nbsp;&nbsp;
+  <a href="docs/screenshots/apps-menu.png"><img src="docs/screenshots/apps-menu.png" height="260" alt="应用二级菜单" /></a>
 </p>
 <p align="center">
-  <img src="docs/screenshots/apps-list.png" width="45%" alt="应用管理" />
-  <img src="docs/screenshots/apps-menu.png" width="45%" alt="应用二级菜单" />
+  <a href="docs/screenshots/mirror-connecting.png"><img src="docs/screenshots/mirror-connecting.png" height="260" alt="投屏启动占位" /></a>
+  &nbsp;&nbsp;
+  <a href="docs/screenshots/file-upload-progress.png"><img src="docs/screenshots/file-upload-progress.png" height="260" alt="文件上传进度" /></a>
 </p>
 
 ---
