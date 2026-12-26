@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "default capability for DeviceDesk Tauri",
+  "windows": ["main", "mirror-*"],
+  "permissions": ["core:default"]
+}

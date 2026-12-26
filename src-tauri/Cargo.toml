@@ -1,0 +1,35 @@
+[package]
+name = "device-desk-tauri"
+version = "0.2.0"
+description = "设备投屏助手 Tauri 版"
+authors = ["DeviceDesk"]
+edition = "2021"
+
+[lib]
+name = "device_desk_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync", "process", "fs"] }
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+urlencoding = "2"
+arboard = { version = "3", default-features = false }
+flate2 = "1"
+rfd = "0.15"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+base64 = "0.22"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
