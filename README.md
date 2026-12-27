@@ -175,4 +175,4 @@ CLASSPATH=/data/local/tmp/dd_icons.dex app_process /system/bin com.devicedesk.ic
 
 ## 📄 许可
 
-本项目基于 [MIT](package.json) 许可开源。第三方组件的许可与版权见其各自仓库及 `resources/LICENSE-scrcpy.txt`。
+本项目基于 [MIT](./LICENSE) 许可开源。第三方组件的许可与版权见其各自仓库及 [`resources/LICENSE-scrcpy.txt`](resources/LICENSE-scrcpy.txt)。
