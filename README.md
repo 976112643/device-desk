@@ -153,4 +153,4 @@ npm run tauri build                   # NSIS 安装包（currentUser）
 
 ## 📄 许可
 
-本项目基于 MIT 许可开源。第三方组件的许可与版权见其各自仓库。
+本项目基于 [MIT](./LICENSE) 许可开源。第三方组件的许可与版权见其各自仓库；内置 scrcpy 服务端的 Apache-2.0 许可见 [`src-tauri/resources/LICENSE-scrcpy.txt`](src-tauri/resources/LICENSE-scrcpy.txt)。
